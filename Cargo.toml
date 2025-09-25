@@ -1,0 +1,50 @@
+[package]
+name = "charting-api-gw"
+version = "0.1.0"
+edition = "2021"
+description = "Financial Data Platform - Charting API Gateway"
+authors = ["Financial Data Platform Team"]
+
+[dependencies]
+# Web framework
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# gRPC
+tonic = "0.12"
+tonic-build = "0.12"
+prost = "0.12"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Financial precision
+rust_decimal = { version = "1.33", features = ["serde-with-str"] }
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Configuration
+config = "0.14"
+
+# UUID generation
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+[build-dependencies]
+tonic-build = "0.12"
+
+[dev-dependencies]
+tower-test = "0.4"
+hyper = { version = "1.0", features = ["full"] }
+tokio-test = "0.4"

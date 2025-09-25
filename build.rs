@@ -6,11 +6,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .out_dir("src/infrastructure/external")
         .compile_protos(
             &[
-                "../protobuf-schemas/api/v1/market_data_service.proto",
-                "../protobuf-schemas/api/v1/instrument_service.proto",
-                "../protobuf-schemas/api/v1/analytics_service.proto",
+                "./proto/api/v1/market_data_service.proto",
+                "./proto/api/v1/instrument_service.proto",
+                "./proto/api/v1/analytics_service.proto",
             ],
-            &["../protobuf-schemas"],
+            &["./proto"],
         )?;
 
     Ok(())

@@ -4,7 +4,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .build_server(true)
         .build_client(false)
         .out_dir("src/infrastructure/external")
-        .compile(
+        .compile_protos(
             &[
                 "../protobuf-schemas/api/v1/market_data_service.proto",
                 "../protobuf-schemas/api/v1/instrument_service.proto",

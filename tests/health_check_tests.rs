@@ -1,6 +1,7 @@
 use axum::http::StatusCode;
 use charting_api_gw::infrastructure::web::create_app;
-use hyper::{body::to_bytes, Request, Body};
+use axum::body::Body;
+use axum::http::Request;
 use serde_json::Value;
 use tower::ServiceExt;
 
@@ -18,7 +19,7 @@ async fn test_health_endpoint_returns_ok() {
 
     assert_eq!(response.status(), StatusCode::OK);
 
-    let body = to_bytes(response.into_body()).await.unwrap();
+    let body = axum::body::to_bytes(response.into_body(), usize::MAX).await.unwrap();
     let json: Value = serde_json::from_slice(&body).unwrap();
 
     assert_eq!(json["status"], "healthy");

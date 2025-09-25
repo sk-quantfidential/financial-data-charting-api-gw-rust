@@ -1,6 +1,7 @@
 use axum::http::StatusCode;
 use charting_api_gw::infrastructure::web::create_app;
-use hyper::{Request, Body};
+use axum::body::Body;
+use axum::http::Request;
 use tower::ServiceExt;
 
 #[tokio::test]
